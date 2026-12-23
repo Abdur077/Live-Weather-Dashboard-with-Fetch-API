@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive live weather dashboard with a five-day forecast.">
+  <title>Atmos | Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Atmos home"><span class="brand-mark">✦</span> atmos</a>
+      <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+      <h1>Forecast made <span>simple.</span></h1>
+      <p class="subtitle">Search any city to see current conditions and the next five days.</p>
+    </section>
+
+    <form id="search-form" class="search-form" novalidate>
+      <label class="sr-only" for="city-input">Enter city name</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="city-input" type="text" placeholder="Enter a city, e.g. Chennai" maxlength="80" autocomplete="off">
+      <button id="search-button" type="submit">Search</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">Search for a city to get started.</p>
+
+    <section id="weather-content" class="weather-content" hidden>
+      <article class="current-card">
+        <div class="current-top">
+          <div>
+            <p class="eyebrow">CURRENT WEATHER</p>
+            <h2 id="city-name">—</h2>
+            <p id="local-time" class="muted">—</p>
+          </div>
+          <div id="current-icon" class="weather-icon" aria-hidden="true">☀️</div>
+        </div>
+        <div class="current-main">
+          <p class="temperature"><span id="current-temp">—</span><span class="degree">°C</span></p>
+          <div>
+            <p id="current-description" class="condition">—</p>
+            <p id="feels-like" class="muted">Feels like —°C</p>
+          </div>
+        </div>
+        <div class="details-grid">
+          <div class="detail"><span>💧 Humidity</span><strong id="humidity">—</strong></div>
+          <div class="detail"><span>💨 Wind</span><strong id="wind">—</strong></div>
+          <div class="detail"><span>🌡️ High / Low</span><strong id="high-low">—</strong></div>
+        </div>
+      </article>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">PLAN AHEAD</p><h2>5-day forecast</h2></div>
+          <span class="unit-label">DAILY OUTLOOK</span>
+        </div>
+        <div id="forecast-list" class="forecast-list"></div>
+      </section>
+    </section>
+
+    <footer>Weather data provided by Open-Meteo · Built with HTML, CSS & JavaScript</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
